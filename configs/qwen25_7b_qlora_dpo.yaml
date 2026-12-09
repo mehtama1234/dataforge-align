@@ -1,0 +1,51 @@
+# Production GPU QLoRA + DPO Configuration for Qwen2.5-7B-Instruct (gpu_trl_lora)
+# Launch via: dataforge-align train-smoke --backend trl-gpu --config configs/qwen25_7b_qlora_dpo.yaml
+run_mode: gpu_trl_lora
+backend: trl-gpu
+
+model:
+  model_name_or_path: Qwen/Qwen2.5-7B-Instruct
+  torch_dtype: bfloat16
+  attn_implementation: flash_attention_2
+  load_in_4bit: true
+  bnb_4bit_quant_type: nf4
+  bnb_4bit_use_double_quant: true
+  bnb_4bit_compute_dtype: bfloat16
+
+lora:
+  r: 32
+  lora_alpha: 64
+  lora_dropout: 0.05
+  bias: none
+  task_type: CAUSAL_LM
+  target_modules:
+    - q_proj
+    - k_proj
+    - v_proj
+    - o_proj
+    - gate_proj
+    - up_proj
+    - down_proj
+
+dpo:
+  loss_type: sigmoid
+  beta: 0.1
+  max_length: 2048
+  max_prompt_length: 1024
+  num_train_epochs: 2
+  per_device_train_batch_size: 2
+  gradient_accumulation_steps: 8
+  learning_rate: 5.0e-5
+  lr_scheduler_type: cosine
+  warmup_ratio: 0.1
+  bf16: true
+  gradient_checkpointing: true
+  logging_steps: 10
+  save_strategy: epoch
+  output_dir: outputs/qwen25-7b-qlora-dpo
+
+dataset:
+  train_path: datasets/preferences_raw.jsonl
+  holdout_path: datasets/holdout_eval.jsonl
+  enforce_hygiene_gate: true
+  max_allowed_leakage_rate: 0.0

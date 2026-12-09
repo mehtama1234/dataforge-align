@@ -1,0 +1,47 @@
+# Production GPU LoRA + GRPO Configuration for Llama-3.1-8B-Instruct (gpu_trl_lora)
+# Launch via: dataforge-align train-smoke --backend trl-gpu --config configs/llama31_8b_lora_grpo.yaml
+run_mode: gpu_trl_lora
+backend: trl-gpu
+
+model:
+  model_name_or_path: meta-llama/Meta-Llama-3.1-8B-Instruct
+  torch_dtype: bfloat16
+  attn_implementation: flash_attention_2
+  load_in_4bit: false
+
+lora:
+  r: 16
+  lora_alpha: 32
+  lora_dropout: 0.05
+  bias: none
+  task_type: CAUSAL_LM
+  target_modules:
+    - q_proj
+    - k_proj
+    - v_proj
+    - o_proj
+    - gate_proj
+    - up_proj
+    - down_proj
+
+grpo:
+  beta: 0.04
+  num_generations: 8
+  max_prompt_length: 1024
+  max_completion_length: 1024
+  num_train_epochs: 1
+  per_device_train_batch_size: 1
+  gradient_accumulation_steps: 16
+  learning_rate: 1.0e-5
+  lr_scheduler_type: cosine
+  warmup_ratio: 0.05
+  bf16: true
+  gradient_checkpointing: true
+  logging_steps: 5
+  output_dir: outputs/llama31-8b-lora-grpo
+
+dataset:
+  train_path: datasets/sft_raw.jsonl
+  holdout_path: datasets/holdout_eval.jsonl
+  enforce_hygiene_gate: true
+  max_allowed_leakage_rate: 0.0

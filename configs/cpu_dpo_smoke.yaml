@@ -1,0 +1,30 @@
+# CPU Preference Smoke Configuration (cpu_preference_smoke)
+# Runs real NumPy gradient-descent DPO / Bradley-Terry optimization with KL-beta sweep
+# on cleaned vs. uncleaned preference datasets.
+run_mode: cpu_preference_smoke
+backend: cpu-dpo
+
+dataset:
+  train_path: datasets/preferences_raw.jsonl
+  holdout_path: datasets/holdout_eval.jsonl
+
+hygiene:
+  shingle_size: 3
+  minhash_num_perm: 64
+  lsh_bands: 16
+  dedup_jaccard_threshold: 0.78
+  leakage_ngram_sizes: [8, 13]
+  leakage_jaccard_threshold: 0.55
+  drop_length_outliers: false
+  drop_collision_pairs: true
+  drop_label_flips: true
+
+training:
+  seed: 42
+  vocab_size: 256
+  hidden_dim: 24
+  epochs: 90
+  learning_rate: 0.12
+  l2_reg: 0.002
+  beta_sweep: [0.05, 0.1, 0.25, 0.5]
+  ledger_path: experiments/ablation_ledger.json

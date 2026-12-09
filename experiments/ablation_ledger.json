@@ -1,0 +1,31 @@
+[
+  {
+    "entry_id": "exp_0001",
+    "timestamp_utc": "2026-12-09T21:06:03.530835+00:00",
+    "run_mode": "cpu_preference_smoke",
+    "dataset_sha256": "5dcfc97e519a4c4ddf138877c177df5d1fa90969e14ab124ba9dd300b17560af",
+    "cleaned_dataset_sha256": "5f8df52e9dbc1bd4a6876b0e39d82cf519aea507a6fcfd4b1f1cf756db645e00",
+    "holdout_sha256": "6f7bc5a29347595dfb5a9fc34bd46ed888e825da3a2370506f1657c7e5f36a0f",
+    "hyperparameters": {
+      "epochs": 90,
+      "learning_rate": 0.04,
+      "l2_reg": 0.002,
+      "beta_sweep": [
+        0.05,
+        0.1,
+        0.25,
+        0.5
+      ],
+      "seed": 42
+    },
+    "duplicate_rate": 0.122449,
+    "leakage_rate": 0.093023,
+    "uncleaned_holdout_win_rate": 0.8125,
+    "cleaned_holdout_win_rate": 1.0,
+    "win_rate_delta": 0.1875,
+    "kl_divergence": 0.470107,
+    "best_beta": 0.5,
+    "prev_hash": "GENESIS",
+    "entry_hash": "97dd98a5039e492e197b50f850c9a06ad5178bb5aed0a8936194e9bb668c9a15"
+  }
+]
