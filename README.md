@@ -1,5 +1,9 @@
 # DataForge Align
 
+[![CI](https://github.com/mehtama1234/dataforge-align/actions/workflows/ci.yml/badge.svg)](https://github.com/mehtama1234/dataforge-align/actions/workflows/ci.yml)
+
+[Portfolio Hub](https://mehtama1234.github.io/ai-engineering-portfolio/) · [Flagship Showcase](https://mehtama1234.github.io/ai-engineering-portfolio/flagships.html) · [12-Slide Deck](https://mehtama1234.github.io/ai-engineering-portfolio/deck.html) · [1-Page Brief](https://mehtama1234.github.io/ai-engineering-portfolio/one-pager.html) · [Live Production Mesh](https://github.com/mehtama1234/ai-platform-mesh)
+
 Post-training data hygiene, train/eval contamination auditing, preference-pair quality diagnostics, DPO/LoRA training, and a cryptographically hash-chained ablation ledger.
 
 ## Capabilities
