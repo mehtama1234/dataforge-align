@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hygiene audit</title>
+<meta name="description" content="Run the DataForge Align hygiene and leakage audit.">
+<link rel="stylesheet" href="/s2s/static/s2s-tokens.css">
+<link rel="stylesheet" href="/s2s/static/site.css">
+<link rel="stylesheet" href="/s2s/static/s2s.css">
+<script src="/s2s/static/s2s-kit.js" defer></script>
+<script src="/s2s/static/app.js" defer></script>
+</head>
+<body data-page="audit">
+<a class="skip" href="#main">Skip to content</a>
+<header class="hd"><div class="wrap">
+<a class="brand" href="/s2s/">DATAFORGE · S2S</a>
+<button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+<ul class="nav" id="nav">
+<li><a href="/s2s/">Overview</a></li>
+<li><a href="/s2s/audit" aria-current="page">Hygiene audit</a></li>
+<li><a href="/s2s/evidence">Evidence</a></li>
+<li><a href="/">Classic desk</a></li>
+</ul>
+</div></header>
+<main id="main">
+
+<section class="hero"><div class="wrap">
+<p class="eyebrow">DWG DF-02 · POST /v1/audit/dataset</p>
+<h1>Find the leaks <em>before the run</em>.</h1>
+<p class="lead">Run the workbench's hygiene audit on the repository's preference set against the locked holdout. Dedup, leakage and preference settings go straight to the endpoint; nothing is written to the ledger.</p>
+<form class="kv" id="auditform" novalidate>
+<div class="field"><label for="shingle_size">Shingle size</label><input type="number" id="shingle_size" name="shingle_size" value="3" min="1" max="10" step="1" required></div>
+<div class="field"><label for="num_perm">Permutations</label><input type="number" id="num_perm" name="num_perm" value="64" min="8" max="256" step="1" required></div>
+<div class="field"><label for="lsh_bands">LSH bands</label><input type="number" id="lsh_bands" name="lsh_bands" value="16" min="2" max="64" step="1" required></div>
+<div class="field"><label for="dedup_jaccard_threshold">Dedup Jaccard</label><input type="number" id="dedup_jaccard_threshold" name="dedup_jaccard_threshold" value="0.78" min="0.01" max="1" step="0.01" required></div>
+<div class="field"><label for="leakage_jaccard_threshold">Leakage Jaccard</label><input type="number" id="leakage_jaccard_threshold" name="leakage_jaccard_threshold" value="0.55" min="0.01" max="1" step="0.01" required></div>
+<div class="field"><label for="drop_label_flips">Drop label flips</label><select id="drop_label_flips" name="drop_label_flips"><option value="true" selected>yes</option><option value="false">no</option></select></div>
+<div class="field"><button class="cta" type="submit">Run audit</button></div>
+</form>
+<p class="cap" id="audit-status" role="status" style="margin:12px 0 24px">Nothing sent yet.</p>
+<div class="state" id="run-body" data-state="empty"><div class="notice ghostbox"><p>No audit run yet · nothing sent. Choose values and press Run audit.</p></div></div>
+</div></section>
+</main>
+<footer class="ft dk"><div class="wrap">
+<div><p class="eyebrow">DataForge Align · Sense to Silicon</p><p>Every figure on these pages is read live from this workbench. Unknowns are drawn as dashed ghosts.</p></div>
+<div><p class="eyebrow">Endpoints</p><ul><li><a href="/health">/health</a></li><li><a href="/v1/ledger">/v1/ledger</a></li><li><a href="/docs#/default/audit_dataset_endpoint_v1_audit_dataset_post">POST /v1/audit/dataset</a></li><li><a href="/s2s/api/evidence">/s2s/api/evidence</a></li></ul></div>
+<div class="foot-lic"><p class="eyebrow">Fonts · SIL OFL 1.1</p><ul><li><a href="/s2s/static/licenses/OFL-fraunces.txt">Fraunces</a></li><li><a href="/s2s/static/licenses/OFL-inter-tight.txt">Inter Tight</a></li><li><a href="/s2s/static/licenses/OFL-jetbrains-mono.txt">JetBrains Mono</a></li></ul></div>
+</div></footer>
+</body>
+</html>

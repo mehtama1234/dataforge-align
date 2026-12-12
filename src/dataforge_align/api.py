@@ -16,6 +16,7 @@ from dataforge_align.io_utils import load_jsonl
 from dataforge_align.leakage import LeakageConfig
 from dataforge_align.ledger import AblationLedger
 from dataforge_align.pipeline import HygieneConfig, run_hygiene_audit
+from dataforge_align.s2s_ui import mount_s2s
 from dataforge_align.trainer import DPOTrainConfig, run_cpu_dpo_ablation
 
 DEFAULT_TRAIN_PATH = "datasets/preferences_raw.jsonl"
@@ -79,6 +80,7 @@ def create_app(default_ledger_path: str = DEFAULT_LEDGER_PATH) -> FastAPI:
         ),
     )
     application.state.default_ledger_path = default_ledger_path
+    mount_s2s(application)
 
     @application.get("/health")
     def health() -> dict[str, Any]:

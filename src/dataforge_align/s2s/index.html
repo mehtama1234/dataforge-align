@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DataForge pipeline model</title>
+<meta name="description" content="Live scale model of the DataForge Align hygiene pipeline.">
+<link rel="stylesheet" href="/s2s/static/s2s-tokens.css">
+<link rel="stylesheet" href="/s2s/static/site.css">
+<link rel="stylesheet" href="/s2s/static/s2s.css">
+<script src="/s2s/static/s2s-kit.js" defer></script>
+<script src="/s2s/static/app.js" defer></script>
+</head>
+<body data-page="overview">
+<a class="skip" href="#main">Skip to content</a>
+<header class="hd"><div class="wrap">
+<a class="brand" href="/s2s/">DATAFORGE · S2S</a>
+<button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+<ul class="nav" id="nav">
+<li><a href="/s2s/" aria-current="page">Overview</a></li>
+<li><a href="/s2s/audit">Hygiene audit</a></li>
+<li><a href="/s2s/evidence">Evidence</a></li>
+<li><a href="/">Classic desk</a></li>
+</ul>
+</div></header>
+<main id="main">
+
+<section class="hero"><div class="wrap">
+<p class="eyebrow">DWG DF-01 · hygiene pipeline as built</p>
+<h1>Clean data first, <em>then train</em>.</h1>
+<p class="lead">A scale model of this pipeline: raw preference pairs pass exact and MinHash/LSH dedup, the holdout leakage auditor, and the preference-pair audit before the CPU DPO sweep writes to a hash-chained ledger. Live numbers come from <a href="/docs#/default/audit_dataset_endpoint_v1_audit_dataset_post">POST /v1/audit/dataset</a> (default files, nothing written) and <a href="/v1/ledger">/v1/ledger</a>.</p>
+<div class="sheet">
+<div class="floor-wrap" id="floor"></div>
+<ul class="leg" id="legend" aria-label="Figure key"></ul>
+<div class="figfoot"><div class="tb" id="tb"></div>
+<p class="cap">FIG. 1 — DataForge Align: datasets, dedup, leakage auditor, preference audit, CPU DPO sweep and ledger on one plate; the GPU LoRA run has no record and is drawn as a ghost. Rust: the leakage auditor (leakage.py).</p></div>
+</div>
+</div></section>
+<section class="sec" id="audit" style="padding-top:0"><div class="wrap">
+<div class="secHead"><div><p class="eyebrow">POST /v1/audit/dataset · default files</p><h2>Hygiene audit, <em>live</em></h2></div><button class="cta ghost" type="button" id="refresh">Refresh</button></div>
+<div class="state" id="audit-body"></div>
+</div></section>
+<section class="sec" id="ledger" style="padding-top:0"><div class="wrap">
+<div class="secHead"><div><p class="eyebrow">GET /v1/ledger</p><h2>Ablation ledger, <em>chained</em></h2></div></div>
+<div class="state" id="ledger-body"></div>
+</div></section>
+<section class="sec dk"><div class="wrap">
+<div class="secHead"><div><p class="eyebrow">gpu_trl_lora · --backend trl-gpu</p><h2>GPU LoRA run, <em>not on file</em></h2></div></div>
+<div class="hatch" style="color:#211a16"><span class="ghostline">— · not wired</span>
+<p>The ledger records no gpu_trl_lora entry and the repository holds no adapter or training log. The launcher exists in code only. See <a href="/s2s/evidence#gpu-run" style="color:#211a16">evidence, catch 1</a>.</p></div>
+</div></section>
+</main>
+<footer class="ft dk"><div class="wrap">
+<div><p class="eyebrow">DataForge Align · Sense to Silicon</p><p>Every figure on these pages is read live from this workbench. Unknowns are drawn as dashed ghosts.</p></div>
+<div><p class="eyebrow">Endpoints</p><ul><li><a href="/health">/health</a></li><li><a href="/v1/ledger">/v1/ledger</a></li><li><a href="/docs#/default/audit_dataset_endpoint_v1_audit_dataset_post">POST /v1/audit/dataset</a></li><li><a href="/s2s/api/evidence">/s2s/api/evidence</a></li></ul></div>
+<div class="foot-lic"><p class="eyebrow">Fonts · SIL OFL 1.1</p><ul><li><a href="/s2s/static/licenses/OFL-fraunces.txt">Fraunces</a></li><li><a href="/s2s/static/licenses/OFL-inter-tight.txt">Inter Tight</a></li><li><a href="/s2s/static/licenses/OFL-jetbrains-mono.txt">JetBrains Mono</a></li></ul></div>
+</div></footer>
+</body>
+</html>
