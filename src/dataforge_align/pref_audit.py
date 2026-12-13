@@ -100,9 +100,7 @@ def _is_truncated(text: str, cfg: PreferenceAuditConfig) -> bool:
     stripped = text.strip()
     if len(stripped) < cfg.min_completion_chars:
         return True
-    if stripped.endswith("...") and len(stripped) <= cfg.truncation_max_chars:
-        return True
-    return False
+    return stripped.endswith("...") and len(stripped) <= cfg.truncation_max_chars
 
 
 def audit_preferences(

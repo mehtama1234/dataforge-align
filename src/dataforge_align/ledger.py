@@ -5,7 +5,7 @@ from __future__ import annotations
 import hashlib
 import json
 from dataclasses import asdict, dataclass
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
@@ -60,7 +60,7 @@ class AblationLedger:
         with self.path.open("r", encoding="utf-8") as fh:
             data = json.load(fh)
         if not isinstance(data, list):
-            raise ValueError(f"Ledger at {self.path} must be a JSON array.")
+            raise TypeError(f"Ledger at {self.path} must be a JSON array.")
         return data
 
     def append_entry(
@@ -84,7 +84,7 @@ class AblationLedger:
         entry_num = len(entries) + 1
         entry = LedgerEntry(
             entry_id=f"exp_{entry_num:04d}",
-            timestamp_utc=datetime.now(timezone.utc).isoformat(),
+            timestamp_utc=datetime.now(UTC).isoformat(),
             run_mode=run_mode,
             dataset_sha256=dataset_sha256,
             cleaned_dataset_sha256=cleaned_dataset_sha256,
