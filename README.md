@@ -13,7 +13,7 @@ Post-training data hygiene, train/eval contamination auditing, preference-pair q
 3. **Preference-Pair Quality Auditor (`src/dataforge_align/pref_audit.py`)**: Checks DPO/RLHF pairs for chosen-vs-rejected length-bias correlation, sycophancy/refusal imbalance, suspected label flips, chosen-vs-rejected similarity collisions, and empty or truncated completions.
 4. **DPO Preference Training & GPU Launcher (`src/dataforge_align/trainer.py`)**:
    - `cpu_preference_smoke` (`--backend cpu-dpo`): Real NumPy two-layer Bradley-Terry MLP optimized via Adam on the exact DPO loss across a KL-penalty $\beta$ sweep, comparing uncleaned vs. cleaned training data on a locked holdout set (win-rate, holdout DPO loss, and Bernoulli KL divergence).
-   - `gpu_trl_lora` (`--backend trl-gpu`): Production `peft` + `trl` QLoRA/LoRA DPO/GRPO launcher with ready-to-run YAML configs for `Qwen2.5-7B-Instruct` and `Llama-3.1-8B-Instruct` in `configs/`, gated on the hygiene & leakage audit.
+   - `gpu_trl_lora` (`--backend trl-gpu`): `peft` + `trl` QLoRA/LoRA DPO/GRPO launcher (implemented; no GPU run is recorded yet) with ready-to-run YAML configs for `Qwen2.5-7B-Instruct` and `Llama-3.1-8B-Instruct` in `configs/`, gated on the hygiene & leakage audit.
 5. **Hash-Chained Ablation Ledger (`src/dataforge_align/ledger.py`)**: Append-only JSON ledger (`experiments/ablation_ledger.json`) chaining each run's SHA-256 entry hash to `prev_hash` (`GENESIS` at entry 0) along with dataset SHA-256 digests, hyperparameters, leakage rate, win-rate delta, and KL divergence.
 6. **FastAPI Signal-Desk Workbench (`src/dataforge_align/api.py`)**: REST endpoints (`GET /health`, `POST /v1/audit/dataset`, `POST /v1/train/smoke`, `GET /v1/ledger`) plus a zero-CDN Signal-Desk HTML UI at `GET /`.
 
@@ -77,7 +77,7 @@ uv run dataforge-align verify-ledger --ledger experiments/ablation_ledger.json
 uv run dataforge-align serve --host 127.0.0.1 --port 8050
 ```
 
-### Production GPU Launch (`gpu_trl_lora`)
+### GPU Launch (`gpu_trl_lora`, not yet run)
 
 On a CUDA-enabled machine:
 
