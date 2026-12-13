@@ -131,7 +131,7 @@ def audit_leakage(
                 grams = _extract_ngrams(tokens, n)
                 overlap = grams.intersection(holdout_ngram_index[n].keys())
                 if overlap:
-                    sample_gram = sorted(overlap)[0]
+                    sample_gram = min(overlap)
                     hid = holdout_ngram_index[n][sample_gram]
                     finding = QuarantineFinding(
                         train_id=tid,

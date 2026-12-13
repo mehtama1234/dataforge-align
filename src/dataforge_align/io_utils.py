@@ -5,8 +5,9 @@ from __future__ import annotations
 import hashlib
 import json
 import re
+from collections.abc import Iterable
 from pathlib import Path
-from typing import Any, Iterable
+from typing import Any
 
 _WHITESPACE_RE = re.compile(r"\s+")
 _TOKEN_RE = re.compile(r"[a-z0-9_]+")
@@ -68,7 +69,7 @@ def load_jsonl(path: str | Path) -> list[dict[str, Any]]:
                 continue
             item = json.loads(line)
             if not isinstance(item, dict):
-                raise ValueError(f"Line {idx} in {file_path} is not a JSON object.")
+                raise TypeError(f"Line {idx} in {file_path} is not a JSON object.")
             if "id" not in item:
                 item["id"] = f"row_{idx:04d}"
             records.append(item)

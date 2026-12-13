@@ -54,7 +54,7 @@ def _make_clean_pair(
         "status": "APPROVED",
         "reviewer_id": "controller-alice",
         "reviewer_role": "finance_controller",
-        "receipt_hash": hashlib.sha256(f"rcpt-{idx}".encode("utf-8")).hexdigest(),
+        "receipt_hash": hashlib.sha256(f"rcpt-{idx}".encode()).hexdigest(),
         "decision_meaning": chosen,
         "prompt": prompt,
         "chosen": chosen,
