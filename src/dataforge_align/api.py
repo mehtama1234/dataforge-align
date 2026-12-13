@@ -17,6 +17,7 @@ from dataforge_align.io_utils import load_jsonl
 from dataforge_align.leakage import LeakageConfig
 from dataforge_align.ledger import AblationLedger
 from dataforge_align.pipeline import HygieneConfig, run_hygiene_audit
+from dataforge_align.s2s_ui import mount_s2s
 from dataforge_align.semantic_override_bridge import (
     resolve_semantic_trust_plane,
     synthesize_governed_healing_batch,
@@ -97,6 +98,7 @@ def create_app(
         ),
     )
     application.state.default_ledger_path = default_ledger_path
+    mount_s2s(application)
     application.state.trust_middleware = None
 
     if trust_middleware is not None:
