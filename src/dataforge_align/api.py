@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 from dataclasses import asdict
 from pathlib import Path
 from typing import Any
@@ -16,6 +17,10 @@ from dataforge_align.io_utils import load_jsonl
 from dataforge_align.leakage import LeakageConfig
 from dataforge_align.ledger import AblationLedger
 from dataforge_align.pipeline import HygieneConfig, run_hygiene_audit
+from dataforge_align.semantic_override_bridge import (
+    resolve_semantic_trust_plane,
+    synthesize_governed_healing_batch,
+)
 from dataforge_align.trainer import DPOTrainConfig, run_cpu_dpo_ablation
 
 DEFAULT_TRAIN_PATH = "datasets/preferences_raw.jsonl"
@@ -55,6 +60,16 @@ class TrainSmokeRequest(BaseModel):
     record_to_ledger: bool = True
 
 
+class AuditOverridesRequest(BaseModel):
+    """Request payload for governed semantic override synthesis & poison auditing."""
+
+    export_payload: dict[str, Any] | None = None
+    pairs: list[dict[str, Any]] | None = None
+    proposals: list[dict[str, Any]] | None = None
+    holdout_records: list[dict[str, Any]] | None = None
+    signing_secret: str = "trustplane-override-secret"
+
+
 def _resolve_records(
     inline_records: list[dict[str, Any]] | None,
     file_path: str,
@@ -68,7 +83,10 @@ def _resolve_records(
     return load_jsonl(path)
 
 
-def create_app(default_ledger_path: str = DEFAULT_LEDGER_PATH) -> FastAPI:
+def create_app(
+    default_ledger_path: str = DEFAULT_LEDGER_PATH,
+    trust_middleware: Any = None,
+) -> FastAPI:
     """Create and configure the DataForge Align FastAPI application."""
     application = FastAPI(
         title="DataForge Align Workbench",
@@ -79,6 +97,34 @@ def create_app(default_ledger_path: str = DEFAULT_LEDGER_PATH) -> FastAPI:
         ),
     )
     application.state.default_ledger_path = default_ledger_path
+    application.state.trust_middleware = None
+
+    if trust_middleware is not None:
+        if hasattr(trust_middleware, "create_fastapi_middleware"):
+            application.add_middleware(trust_middleware.create_fastapi_middleware())
+        elif isinstance(trust_middleware, type):
+            application.add_middleware(trust_middleware)
+        application.state.trust_middleware = trust_middleware
+    elif (
+        os.getenv("DATAFORGE_TRUST_MIDDLEWARE", "").lower() in {"1", "true", "yes"}
+        or os.getenv("SEMANTIC_TRUST_PLANE_REPO")
+        or os.getenv("SEMANTIC_TRUST_PLANE_URL")
+    ):
+        res = resolve_semantic_trust_plane()
+        if res.get("resolved"):
+            from semantic_trust_plane.middleware import (
+                SemanticMiddlewareConfig,
+                TrustPlaneMiddleware,
+            )
+
+            mw = TrustPlaneMiddleware(
+                SemanticMiddlewareConfig(
+                    repo_root=res.get("repo_root"),
+                    remote_url=res.get("remote_url"),
+                )
+            )
+            application.add_middleware(mw.create_fastapi_middleware())
+            application.state.trust_middleware = mw
 
     @application.get("/health")
     def health() -> dict[str, Any]:
@@ -87,6 +133,19 @@ def create_app(default_ledger_path: str = DEFAULT_LEDGER_PATH) -> FastAPI:
             "service": "dataforge-align",
             "version": __version__,
         }
+
+    @application.post("/v1/semantic/audit-overrides")
+    def audit_overrides_endpoint(req: AuditOverridesRequest) -> dict[str, Any]:
+        payload: dict[str, Any] = dict(req.export_payload or {})
+        if req.pairs is not None and "pairs" not in payload:
+            payload["pairs"] = req.pairs
+        if req.proposals is not None and "proposals" not in payload:
+            payload["proposals"] = req.proposals
+        return synthesize_governed_healing_batch(
+            payload,
+            holdout_records=req.holdout_records,
+            signing_secret=req.signing_secret,
+        )
 
     @application.post("/v1/audit/dataset")
     def audit_dataset_endpoint(req: AuditDatasetRequest) -> dict[str, Any]:
