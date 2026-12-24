@@ -1,4 +1,4 @@
-/* DataForge Align S2S pages. Every number comes from the workbench's own endpoints. */
+/* DataForge Align Guide pages. Every number comes from the workbench's own endpoints. */
 (function () {
   'use strict';
   var $ = function (s, r) { return (r || document).querySelector(s); };
@@ -42,7 +42,7 @@
   function floorSVG(a, led, wide) {
     var lk = a && a.leakage;
     var row0 = [
-      { variant: 'sheets', tag: 'D1', name: 'Datasets · preferences_raw + holdout_eval', href: '/s2s/audit' },
+      { variant: 'sheets', tag: 'D1', name: 'Datasets · preferences_raw + holdout_eval', href: '/guide/audit' },
       { variant: 'press', tag: 'X2', name: 'Dedup · SHA-256 + MinHash/LSH · dedup.py', href: '#audit' },
       { variant: 'tower', tag: 'L3', name: 'Leakage auditor · leakage.py', focus: true, href: '#audit' },
       { variant: 'flask', tag: 'P4', name: 'Preference audit · pref_audit.py', href: '#audit' }
@@ -50,14 +50,14 @@
     var row1 = [
       { variant: 'chip', tag: 'T5', name: 'CPU DPO sweep · trainer.py', href: '#ledger' },
       { variant: 'container', tag: 'H6', name: 'Hash-chained ledger · ledger.py', href: '#ledger' },
-      { ghost: true, tag: 'G7', name: 'GPU LoRA run · no record', href: '/s2s/evidence#gpu-run' }
+      { ghost: true, tag: 'G7', name: 'GPU LoRA run · no record', href: '/guide/evidence#gpu-run' }
     ];
     var leaders = wide ? [
       { n: 1, label: 'Leakage rate', value: lk ? pct(lk.leakage_rate) : NW, x: 30, y: 30, z: 98, dx: 70, dy: -100, len: 24 },
       { n: 2, label: 'Quarantined', value: lk ? fmt(lk.contaminated_count, 0) : NW, x: 72, y: 20, z: 110, dx: 120, dy: -50, len: 24 },
       { n: 3, label: 'Holdout indexed', value: lk ? fmt(lk.holdout_records_indexed, 0) : NW, x: 72, y: 50, z: 60, dx: 170, dy: -20, len: 24 }
     ] : null;
-    return S2S.floor({ cols: 4, G: 96, rows: [row0, row1], leaders: leaders, padL: 16, padR: 16, padTop: 150, extraR: wide ? 230 : 0,
+    return Guide.floor({ cols: 4, G: 96, rows: [row0, row1], leaders: leaders, padL: 16, padR: 16, padTop: 150, extraR: wide ? 230 : 0,
       alt: 'Scale model of the DataForge Align pipeline: datasets, dedup, leakage auditor in rust, preference audit, CPU DPO sweep, ledger and a ghost GPU run.' });
   }
   function legendHTML(a, led) {
@@ -98,7 +98,7 @@
     function wide() { return window.matchMedia('(min-width:1200px)').matches; }
     function draw() { fig.innerHTML = floorSVG(state.a, state.l, wide()); leg.innerHTML = legendHTML(state.a, state.l); }
     function title(h, l) {
-      tb.innerHTML = S2S.svg('titleblock', { w: 440, dwg: 'DF-01 PIPELINE', rev: h && h.version ? 'v' + h.version : NW, scale: '1 : MODULE',
+      tb.innerHTML = Guide.svg('titleblock', { w: 440, dwg: 'DF-01 PIPELINE', rev: h && h.version ? 'v' + h.version : NW, scale: '1 : MODULE',
         status: h ? String(h.status).toUpperCase() + (l ? ' · ' + (l.chain_valid ? 'CHAIN OK' : 'CHAIN BROKEN') : '') : 'OFFLINE' });
     }
     function refresh() {
@@ -120,7 +120,7 @@
     var max = Math.max(a.raw_count, 1);
     return '<div class="kvfig">' + stages.map(function (x) {
       var h = Math.max(6, Math.round(140 * x[1] / max));
-      return '<figure' + (x[2] ? ' class="focus"' : '') + '>' + S2S.svg('block', { a: 64, b: 48, h: h, focus: !!x[2], sx: 3, sy: 2, sz: 1, alt: x[0] + ' ' + fmt(x[1], 0) + ' records' }) + '<figcaption>' + esc(x[0]) + '<br>' + fmt(x[1], 0) + '</figcaption></figure>';
+      return '<figure' + (x[2] ? ' class="focus"' : '') + '>' + Guide.svg('block', { a: 64, b: 48, h: h, focus: !!x[2], sx: 3, sy: 2, sz: 1, alt: x[0] + ' ' + fmt(x[1], 0) + ' records' }) + '<figcaption>' + esc(x[0]) + '<br>' + fmt(x[1], 0) + '</figcaption></figure>';
     }).join('') + '</div>';
   }
   function auditResult(a) {
@@ -168,7 +168,7 @@
   }
   function evidencePage() {
     var el = $('#ev-body');
-    load(el, function () { return getJSON('/s2s/api/evidence'); }, evidenceHTML, 'No catches found: README and code agree on every checked claim.')
+    load(el, function () { return getJSON('/guide/api/evidence'); }, evidenceHTML, 'No catches found: README and code agree on every checked claim.')
       .then(function (d) { if (!d && /404/.test(el.textContent)) el.innerHTML = '<div class="hatch"><span class="ghostline">' + NW + '</span><p>The source tree is not next to this install, so README and code cannot be compared here. Run the workbench from a checkout.</p></div>'; });
   }
 
